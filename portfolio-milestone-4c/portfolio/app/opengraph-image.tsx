@@ -1,11 +1,16 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "Hussein Abdelaty — AI & Software Engineer";
 
-/** Link-preview card in the site's own style: paper, ink, one orange line. */
-export default function OpengraphImage() {
+/** Link-preview card in the brand: black, logo mark, one orange line. */
+export default async function OpengraphImage() {
+  const mark = await readFile(join(process.cwd(), "public/brand/logo-mark-cream.png"));
+  const markSrc = `data:image/png;base64,${mark.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -13,27 +18,25 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
           justifyContent: "space-between",
-          padding: "56px 64px",
-          background: "#f8f3ed",
-          color: "#111111",
+          alignItems: "center",
+          padding: "70px 80px",
+          background: "#0a0a0a",
+          color: "#f5f0e8",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "rgba(17,17,17,0.6)" }}>
-          <span>AI &amp; Software Engineer</span>
-          <span>Cairo, Egypt</span>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", width: 120, height: 6, background: "#e1682e", marginBottom: 28 }} />
-          <div style={{ display: "flex", fontSize: 184, fontWeight: 700, letterSpacing: "-0.05em", lineHeight: 0.9 }}>
-            HUSSEIN
+        <div style={{ display: "flex", flexDirection: "column", maxWidth: 620 }}>
+          <div style={{ display: "flex", width: 90, height: 6, background: "#e1682e", marginBottom: 34 }} />
+          <div style={{ display: "flex", fontSize: 64, lineHeight: 1.05, letterSpacing: "-0.03em" }}>
+            I build AI systems and the software around them.
           </div>
-          <div style={{ display: "flex", fontSize: 34, marginTop: 22, color: "rgba(17,17,17,0.7)" }}>
-            Agent workflows · RAG systems · Bilingual production platforms
+          <div style={{ display: "flex", fontSize: 28, marginTop: 30, color: "rgba(245,240,232,0.6)" }}>
+            Hussein Abdelaty · AI &amp; Software Engineer
           </div>
         </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={markSrc} width={360} height={248} alt="" />
       </div>
     ),
     { ...size }
