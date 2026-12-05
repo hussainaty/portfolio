@@ -1,0 +1,26 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  line-height: 1.4;
+}
+
+.neutral {
+  background: var(--surface-2);
+  color: var(--text-secondary);
+}
+
+.accent {
+  background: var(--accent-muted);
+  color: var(--accent);
+}
+
+.outline {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+}

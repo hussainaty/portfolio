@@ -1,0 +1,6 @@
+.vercel
+.env*
+graphify-out/
+# Raw brand source files (old resumes, logo sources): never publish.
+portfolio-milestone-4c/portfolio/public/brand/updated resume and logo and profile picture/
+portfolio-milestone-4c/portfolio/public/brand/updated resume and logo and profile picture.zip

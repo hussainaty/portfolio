@@ -1,0 +1,26 @@
+.skipLink {
+  position: fixed;
+  top: 0;
+  inset-inline-start: var(--space-4);
+  z-index: var(--z-toast);
+  transform: translateY(-120%);
+  padding: var(--space-3) var(--space-6);
+  background: var(--accent);
+  color: var(--accent-on);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.skipLink:focus-visible {
+  transform: translateY(0);
+}
+
+.contentOffset {
+  /* The nav is a transparent fixed bar; content starts below it. */
+  padding-top: var(--nav-height);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

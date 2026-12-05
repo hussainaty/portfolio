@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Design tokens
+   Single source of truth for color, spacing, radius, motion, and z-index.
+   Components must reference these variables — never hardcode raw values.
+   Dark is the default theme; [data-theme="light"] on <html> (set by
+   ThemeProvider, synced pre-paint by the inline script in layout.tsx)
+   switches to the light palette below.
+   ========================================================================== */
+
+:root {
+  /* Type — Host Grotesk for Latin; Arabic glyphs fall through to IBM Plex
+     Sans Arabic per character, so one stack serves both languages. */
+  --font-sans: var(--font-host), var(--font-arabic), system-ui, sans-serif;
+
+  /* Color — brand: black and orange (logo orange #E1682E). Light is the
+     opt-in alternative below. */
+  --surface-0: #0a0a0a;   /* page background */
+  --surface-1: #131313;   /* raised panels, image wells */
+  --surface-2: #1c1c1c;   /* hover */
+  --surface-3: #262626;   /* control backgrounds */
+
+  --border: rgba(245, 240, 232, 0.12);
+  --border-strong: rgba(245, 240, 232, 0.26);
+
+  --text-primary: #f5f0e8;
+  --text-secondary: rgba(245, 240, 232, 0.68);
+  --text-tertiary: rgba(245, 240, 232, 0.46);
+
+  --accent: #e1682e;
+  --accent-hover: #f07a3f;
+  --accent-muted: rgba(225, 104, 46, 0.16);
+  --accent-border: rgba(225, 104, 46, 0.45);
+  --accent-on: #0a0a0a;
+
+  /* Closing band (footer): solid brand orange with black type. */
+  --ink: #e1682e;
+  --on-ink: #0a0a0a;
+  --on-ink-muted: rgba(10, 10, 10, 0.62);
+
+  --success: #4fae7e;
+  --danger: #d9534f;
+
+  --glass-bg: rgba(10, 10, 10, 0.78);
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Radius — small and quiet, like printed mockups */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 999px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 700ms;
+  --duration-hero: 1100ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.45);
+
+  /* Z-index scale */
+  --z-nav: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  /* Layout — wide like the reference: content runs nearly edge to edge */
+  --content-max: 1440px;
+  --gutter: clamp(1.25rem, 2.2vw, 2.5rem);
+  --nav-height: 72px;
+  --nav-width: 0px;
+}
+
+:root[data-theme="light"] {
+  --surface-0: #f6f2ec;
+  --surface-1: #ffffff;
+  --surface-2: #ece6dd;
+  --surface-3: #ddd5c8;
+  --border: rgba(10, 10, 10, 0.12);
+  --border-strong: rgba(10, 10, 10, 0.24);
+  --text-primary: #0a0a0a;
+  --text-secondary: rgba(10, 10, 10, 0.68);
+  --text-tertiary: rgba(10, 10, 10, 0.48);
+  --accent: #d45a20;
+  --accent-hover: #b94c19;
+  --accent-muted: rgba(212, 90, 32, 0.12);
+  --accent-on: #0a0a0a;
+  --ink: #0a0a0a;
+  --on-ink: #f6f2ec;
+  --on-ink-muted: rgba(246, 242, 236, 0.55);
+  --glass-bg: rgba(246, 242, 236, 0.86);
+}
+
+/* ==========================================================================
+   Base reset
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--surface-0);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--duration-slow) var(--ease-out), color var(--duration-slow) var(--ease-out);
+}
+
+/* Theme switch fades surfaces/borders/text smoothly instead of an abrupt
+   swap. Scoped to the properties that actually change between themes —
+   not a blanket `transition: all`, which would also delay hover/motion
+   transitions that happen to touch the same properties. */
+body,
+body * {
+  transition: background-color var(--duration-slow) var(--ease-out), border-color var(--duration-slow) var(--ease-out),
+    color var(--duration-slow) var(--ease-out), box-shadow var(--duration-slow) var(--ease-out);
+}
+
+html:lang(ar) body {
+  font-family: var(--font-arabic), var(--font-host), sans-serif;
+}
+
+::selection {
+  background: var(--accent-muted);
+  color: var(--text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* LTR-isolated numerals inside RTL context (stats, years, metrics) */
+.numeric {
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+
+/* Scroll-reveal elements are hidden via JS (opacity:0) until an
+   IntersectionObserver fires them in. That observer never fires for content
+   a browser never scrolls to — print, PDF export, "save page as" — so force
+   everything visible there rather than shipping a page that prints blank. */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Respect reduced-motion preference across the whole app */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Shared keyframes
+   ========================================================================== */
+
+@keyframes heroRise {
+  0% {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
