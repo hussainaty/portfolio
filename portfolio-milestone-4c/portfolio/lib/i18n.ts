@@ -232,11 +232,11 @@ export const dictionaries: Record<Lang, Dictionary> = {
       heading: "Where I’ve worked",
       roleTitle: "AI & Software Engineer",
       company: "Roah Tech Solutions",
-      period: "June 2026 — Present",
+      period: "June 2026 — November 2026",
       highlights: [
         "Founded and established the company's AI/software engineering team, defining its technical workflow, engineering standards, and AI-assisted development processes from the ground up.",
-        "Own technical planning and system architecture across AI-assisted software projects, including implementation roadmaps and code review practices.",
-        "Built the internal AI-assisted engineering tooling the team uses every day.",
+        "Owned technical planning and system architecture across AI-assisted software projects, including implementation roadmaps and code review practices.",
+        "Built the internal AI-assisted engineering tooling the team used every day.",
       ],
     },
     contact: {
@@ -411,11 +411,11 @@ export const dictionaries: Record<Lang, Dictionary> = {
       heading: "أماكن عملي",
       roleTitle: "مهندس ذكاء اصطناعي وبرمجيات",
       company: "Roah Tech Solutions",
-      period: "يونيو 2026 — حتى الآن",
+      period: "يونيو 2026 — نوفمبر 2026",
       highlights: [
         "أسّست وأنشأت فريق الذكاء الاصطناعي والبرمجيات في الشركة، وحدّدت سير العمل التقني ومعايير الهندسة وعمليات التطوير المعتمدة على الذكاء الاصطناعي من الصفر.",
-        "أقود التخطيط التقني وتصميم بنية الأنظمة عبر مشاريع البرمجيات المعتمدة على الذكاء الاصطناعي، بما في ذلك خرائط التنفيذ وممارسات مراجعة الكود.",
-        "بنيت أدوات الهندسة الداخلية المعتمدة على الذكاء الاصطناعي التي يستخدمها الفريق يوميًا.",
+        "قدت التخطيط التقني وتصميم بنية الأنظمة عبر مشاريع البرمجيات المعتمدة على الذكاء الاصطناعي، بما في ذلك خرائط التنفيذ وممارسات مراجعة الكود.",
+        "بنيت أدوات الهندسة الداخلية المعتمدة على الذكاء الاصطناعي التي كان الفريق يستخدمها يوميًا.",
       ],
     },
     contact: {
